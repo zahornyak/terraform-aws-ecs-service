@@ -327,6 +327,8 @@ module "ecs_service" {
   source = "zahornyak/ecs-service/aws"
   # ...required vars...
 
+  # launch_type is omitted when strategy is set (AWS rejects both).
+  # force_new_deployment defaults to true so the AWS provider will plan strategy changes.
   capacity_provider_strategy = {
     main = {
       capacity_provider = "FARGATE_SPOT"
@@ -507,9 +509,10 @@ module "ecs_service" {
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment name. For example 'production' | `string` | n/a | yes |
 | <a name="input_external_dns"></a> [external\_dns](#input\_external\_dns) | when you dont have route53 zone, you can use external dns | `any` | `null` | no |
 | <a name="input_external_domain"></a> [external\_domain](#input\_external\_domain) | when true, zone\_id will be null for ACM and Route53 records will not be created | `bool` | `false` | no |
+| <a name="input_force_new_deployment"></a> [force\_new\_deployment](#input\_force\_new\_deployment) | Enable ECS force new deployment. Required by the AWS provider CustomizeDiff when capacity\_provider\_strategy is changing. Does not redeploy on every apply; Terraform only sends UpdateService when the service resource has a diff. | `bool` | `true` | no |
 | <a name="input_health_check"></a> [health\_check](#input\_health\_check) | Custom healthcheck for target group. | `any` | `null` | no |
 | <a name="input_health_check_grace_period_seconds"></a> [health\_check\_grace\_period\_seconds](#input\_health\_check\_grace\_period\_seconds) | health\_check\_grace\_period\_seconds | `number` | `null` | no |
-| <a name="input_launch_type"></a> [launch\_type](#input\_launch\_type) | Launch type for service: 'FARGATE', 'EC2' etc. | `string` | `"FARGATE"` | no |
+| <a name="input_launch_type"></a> [launch\_type](#input\_launch\_type) | Launch type for service: 'FARGATE', 'EC2' etc. Ignored (unset on the service) when capacity\_provider\_strategy is set; AWS rejects both. | `string` | `"FARGATE"` | no |
 | <a name="input_lb_arn"></a> [lb\_arn](#input\_lb\_arn) | Load balancer arn. | `string` | `null` | no |
 | <a name="input_lb_dns_name"></a> [lb\_dns\_name](#input\_lb\_dns\_name) | Load balancer dns name. Use only if you dont have previously created Load Balancer | `string` | `null` | no |
 | <a name="input_lb_listener_arn"></a> [lb\_listener\_arn](#input\_lb\_listener\_arn) | Listener arn for load balancer connection | `string` | `null` | no |
@@ -653,9 +656,10 @@ module "ecs_service" {
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment name. For example 'production' | `string` | n/a | yes |
 | <a name="input_external_dns"></a> [external\_dns](#input\_external\_dns) | when you dont have route53 zone, you can use external dns | `any` | `null` | no |
 | <a name="input_external_domain"></a> [external\_domain](#input\_external\_domain) | when true, zone\_id will be null for ACM and Route53 records will not be created | `bool` | `false` | no |
+| <a name="input_force_new_deployment"></a> [force\_new\_deployment](#input\_force\_new\_deployment) | Enable ECS force new deployment. Required by the AWS provider CustomizeDiff when capacity\_provider\_strategy is changing. Does not redeploy on every apply; Terraform only sends UpdateService when the service resource has a diff. | `bool` | `true` | no |
 | <a name="input_health_check"></a> [health\_check](#input\_health\_check) | Custom healthcheck for target group. | `any` | `null` | no |
 | <a name="input_health_check_grace_period_seconds"></a> [health\_check\_grace\_period\_seconds](#input\_health\_check\_grace\_period\_seconds) | health\_check\_grace\_period\_seconds | `number` | `null` | no |
-| <a name="input_launch_type"></a> [launch\_type](#input\_launch\_type) | Launch type for service: 'FARGATE', 'EC2' etc. | `string` | `"FARGATE"` | no |
+| <a name="input_launch_type"></a> [launch\_type](#input\_launch\_type) | Launch type for service: 'FARGATE', 'EC2' etc. Ignored (unset on the service) when capacity\_provider\_strategy is set; AWS rejects both. | `string` | `"FARGATE"` | no |
 | <a name="input_lb_arn"></a> [lb\_arn](#input\_lb\_arn) | Load balancer arn. | `string` | `null` | no |
 | <a name="input_lb_dns_name"></a> [lb\_dns\_name](#input\_lb\_dns\_name) | Load balancer dns name. Use only if you dont have previously created Load Balancer | `string` | `null` | no |
 | <a name="input_lb_listener_arn"></a> [lb\_listener\_arn](#input\_lb\_listener\_arn) | Listener arn for load balancer connection | `string` | `null` | no |

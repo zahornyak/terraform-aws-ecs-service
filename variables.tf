@@ -48,9 +48,15 @@ variable "cluster_name" {
 }
 
 variable "launch_type" {
-  description = "Launch type for service: 'FARGATE', 'EC2' etc."
+  description = "Launch type for service: 'FARGATE', 'EC2' etc. Ignored (unset on the service) when capacity_provider_strategy is set; AWS rejects both."
   type        = string
   default     = "FARGATE"
+}
+
+variable "force_new_deployment" {
+  description = "Enable ECS force new deployment. Required by the AWS provider CustomizeDiff when capacity_provider_strategy is changing. Does not redeploy on every apply; Terraform only sends UpdateService when the service resource has a diff."
+  type        = bool
+  default     = true
 }
 
 variable "service_subnets" {

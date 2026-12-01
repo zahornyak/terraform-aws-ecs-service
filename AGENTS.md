@@ -37,6 +37,7 @@ Do not invent inputs. If a setting is not in the README inputs table, it is not 
 | Extra IAM for the app | `task_role_policy_json` = map of name => `data.aws_iam_policy_document.*.json` |
 | Extra IAM for ECS agent | `task_exec_role_policy_json` (same map-of-JSON shape) |
 | Cloud Map | `create_service_discovery = true`, `discovery_registry_id` |
+| Capacity providers (e.g. Fargate Spot) | `capacity_provider_strategy`. Do not set `launch_type` (module leaves it null). `force_new_deployment` defaults to true so AWS provider CustomizeDiff allows strategy changes. |
 | Read-only root filesystem | Module `volumes` (set of names) plus container `readonly_root_filesystem = true` and `mount_points`. Do not use `docker_volume` or `linux_parameters.tmpfs` for Fargate scratch. |
 
 ## Do not
@@ -47,6 +48,7 @@ Do not invent inputs. If a setting is not in the README inputs table, it is not 
 - Set `service_domain` without `connect_to_lb = true` if the goal is ALB+DNS.
 - Forget `assign_public_ip` on public subnets.
 - Set `readonly_root_filesystem` without `volumes` + `mount_points` (container has nowhere writable and fails at startup).
+- Set `launch_type` together with `capacity_provider_strategy` (AWS rejects both; the module already omits `launch_type` when strategy is set).
 
 ## Examples to copy
 

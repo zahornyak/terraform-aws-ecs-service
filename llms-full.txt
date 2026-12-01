@@ -77,6 +77,7 @@ Volumes (task-level, not inside container_definitions):
 6. task_role_policy_json / task_exec_role_policy_json take a map of name => JSON string (from aws_iam_policy_document), not policy ARNs.
 7. efs_volumes is the current EFS API; efs_volume is deprecated.
 8. Fargate scratch / readonly root: set volumes (names) and container mount_points. Do not use docker_volume. linux_parameters.tmpfs is RAM-backed (not ephemeral disk).
+9. Capacity providers: set capacity_provider_strategy. Do not also set launch_type (AWS rejects both; the module unsets launch_type when strategy is non-empty). force_new_deployment defaults to true so the AWS provider CustomizeDiff allows strategy changes; it does not redeploy on every apply.
 
 ## Common mistakes
 
@@ -86,6 +87,7 @@ Volumes (task-level, not inside container_definitions):
 - Passing vpc_cidr_block / route_53_zone_name / lb_dns_name when vpc_id / zone_id / lb_arn already exist.
 - Using task_role_policy_arns (removed); use task_role_policy_json.
 - Setting readonly_root_filesystem without volumes + mount_points (container has nowhere writable).
+- Setting launch_type together with capacity_provider_strategy (AWS rejects both).
 
 ## Minimum (no load balancer)
 

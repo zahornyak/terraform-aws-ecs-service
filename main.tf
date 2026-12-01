@@ -178,7 +178,8 @@ resource "aws_ecs_service" "service" {
   desired_count          = var.desired_count != null ? var.desired_count : var.min_service_tasks
   cluster                = var.cluster_name
   enable_execute_command = true
-  launch_type            = var.capacity_provider_strategy == {} ? var.launch_type : var.launch_type
+  launch_type            = length(var.capacity_provider_strategy) == 0 ? var.launch_type : null
+  force_new_deployment   = var.force_new_deployment
 
   # add service discovery connection TODO
 
